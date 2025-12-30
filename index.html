@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PP ✨</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eaf4ff, #d6ecff, #c2e0ff);
+      font-family: 'Inter', sans-serif;
+      color: #2a3b4f;
+      overflow: hidden; /* locked until letter opens */
+    }
+
+    /* INTRO SCREEN */
+    .intro {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #eaf4ff, #d6ecff, #c2e0ff);
+      cursor: pointer;
+      z-index: 10;
+      transition: opacity 1.2s ease, visibility 1.2s ease;
+    }
+
+    .intro.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .intro-text {
+      text-align: center;
+      animation: pulse 2.5s ease-in-out infinite;
+    }
+
+    .intro-text h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.2rem;
+      margin-bottom: 12px;
+    }
+
+    .intro-text p {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 2px;
+      opacity: 0.7;
+    }
+
+    @keyframes pulse {
+      0% { opacity: 0.5; }
+      50% { opacity: 1; }
+      100% { opacity: 0.5; }
+    }
+
+    /* LETTER CARD */
+    .card {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) translateY(30px);
+      max-width: 700px;
+      width: 90%;
+      max-height: 80vh;
+      padding: 60px 50px;
+      background: rgba(255, 255, 255, 0.65);
+      border-radius: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+      text-align: center;
+      overflow-y: auto; /* scrolling works again */
+      -webkit-overflow-scrolling: touch;
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 1.5s ease;
+    }
+
+    .card.show {
+      opacity: 1;
+      transform: translate(-50%, -50%);
+    }
+
+    .card h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      margin-bottom: 28px;
+    }
+
+    /* ROMANTIC LETTER TEXT */
+    .card p {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.25rem;
+      line-height: 2;
+      color: #3a4a5f;
+      margin-bottom: 26px;
+      font-style: italic;
+    }
+
+    .signature {
+      font-family: 'Cormorant Garamond', serif;
+      margin-top: 35px;
+      font-style: italic;
+      opacity: 0.85;
+    }
+
+    .year {
+      position: absolute;
+      bottom: 30px;
+      font-size: 0.85rem;
+      opacity: 0.5;
+      letter-spacing: 2px;
+    }
+
+    .glow {
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,255,255,0.15), transparent 70%);
+      top: -100px;
+      right: -100px;
+      animation: float 10s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(30px); }
+      100% { transform: translateY(0); }
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 40px 28px;
+      }
+
+      .card h1 {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow"></div>
+
+  <!-- INTRO SCREEN -->
+  <div class="intro" onclick="openLetter()">
+    <div class="intro-text">
+      <h1>For Lizz ✨</h1>
+      <p>TAP TO OPEN</p>
+    </div>
+  </div>
+
+  <!-- LETTER -->
+  <div class="card" id="letter">
+    <h1>To PP, This New Year ✨</h1>
+
+    <p>As this year draws its final breath, I want you to know how profoundly grateful I am for you.</p>
+
+    <p>Though only three months have passed, you have changed this year. You made it gentler, brighter, more alive than I ever imagined it could be. I never thought I could find myself so deeply drawn to another, so effortlessly, so completely. Yet somehow, in your presence, happiness comes without asking, arriving all at once.</p>
+
+    <p>As we step into 2026, I want you to know that I will give myself fully to this, to us, to you. Not out of obligation, but because souls like yours are rare like winter roses, blooming where none are meant to grow. You are precious beyond measure, whether you admit it or not, and it would be quiet unfortunate not to cherish you as you deserve.</p>
+
+    <p>The year ahead will be demanding. There will be weight to carry, days that test us, moments that ask more than we expect to give. All I ask is for your patience, your grace, your understanding, and your love. I am imperfect and will crumble at times, but I promise to grow towards you, again and again.</p>
+
+    <p>And beyond us, I wish for your life to unfold beautifully. May you find work that fulfills you, may your youth be lived fully and boldly, may the world unfold itself to you through travel and chance encounters. I believe in you, deeply and without hesitation, and I'm sure, in quiet moments, you believe in yourself too.</p>
+
+    <div class="signature">
+      With all my heart,<br/>
+      Yours 🤍
+    </div>
+  </div>
+
+  <div class="year">NEW YEAR ✦ 2026</div>
+
+  <audio id="bg-music" preload="auto">
+    <source src="https://files.catbox.moe/c1pd3b.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function openLetter() {
+      const intro = document.querySelector('.intro');
+      const letter = document.getElementById('letter');
+      const music = document.getElementById('bg-music');
+
+      intro.classList.add('hidden');
+      letter.classList.add('show');
+      document.body.style.overflow = 'auto';
+
+      if (music) {
+        music.volume = 0;
+        music.play().catch(() => {});
+
+        let vol = 0;
+        const fadeIn = setInterval(() => {
+          vol += 0.02;
+          if (vol >= 0.5) {
+            vol = 0.5;
+            clearInterval(fadeIn);
+          }
+          music.volume = vol;
+        }, 120);
+      }
+    }
+  </script>
+
+</body>
+</html>
